@@ -36,7 +36,7 @@
 const ilkin = {
   role:       "Full Stack Web Developer",
   location:   "Baku, Azerbaijan 🇦🇿",
-  workingAt:  "🕵️ Secret Agency",
+  workingAt:  "ButaSoft",
   stack: {
     frontend: ["React", "JavaScript", "HTML", "SCSS", "Bootstrap"],
     backend:  ["Node.js", "Go", "C#", "PHP"],
@@ -55,10 +55,6 @@ const ilkin = {
 - Building scalable e-commerce platforms
 - Crafting internal ERP & HR tools
 - Experimenting with realtime + Redis
-
-**🌱 Learning**
-- Go & C# on the backend
-- System design & clean architecture
 
 **⚡ Fun fact**
 - My first `console.log` was a typo 🙃
