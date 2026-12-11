@@ -74,6 +74,7 @@ const ilkin = {
   <img src="https://skillicons.dev/icons?i=git,github,linux,postman,vscode&theme=dark" alt="tools"/>
 </p>
 
+<!--
 <!-- ═══════════════════════════  PROJECTS  ═══════════════════════════ -->
 ## `$ cat ~/projects/featured`
 
@@ -83,15 +84,15 @@ const ilkin = {
   <a href="https://github.com/glzzd/realtime"><img src="https://github-readme-stats.vercel.app/api/pin/?username=glzzd&repo=realtime&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="realtime"/></a>
   <a href="https://github.com/glzzd/brendoo_go"><img src="https://github-readme-stats.vercel.app/api/pin/?username=glzzd&repo=brendoo_go&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="brendoo_go"/></a>
 </p>
-
+-->
 <!-- ═══════════════════════════  STATS  ═══════════════════════════ -->
 ## `$ git log --stats`
-
+<!--
 <p align="center">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=glzzd&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&rank_icon=github" alt="stats"/>
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=glzzd&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&langs_count=8" alt="top languages"/>
 </p>
-
+-->
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=glzzd&theme=tokyonight&hide_border=true&background=0d1117&ring=00C9FF&fire=00C9FF&currStreakLabel=00C9FF" alt="streak"/>
 </p>
