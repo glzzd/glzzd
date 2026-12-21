@@ -1,105 +1,23 @@
-<!-- ═══════════════════════════  HEADER  ═══════════════════════════ -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:0f0c29,50:302b63,100:00c9ff&text=Ilkin%20Guluzade&fontColor=ffffff&fontSize=62&fontAlignY=38&desc=Full%20Stack%20Developer%20%E2%80%A2%20Baku%2C%20Azerbaijan&descAlignY=60&descSize=18&animation=fadeIn" width="100%" alt="header"/>
-</p>
+<!-- The dashboard is drawn by dashboard/build.mjs and refreshed every day by GitHub Actions. -->
+<p><a href="https://github.com/glzzd"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/header-brand.svg"><img src="dashboard/light/header-brand.svg" alt="Ilkin Guluzade" width="25%" align="top"></picture></a><a href="#about"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/header-about.svg"><img src="dashboard/light/header-about.svg" alt="About" width="12%" align="top"></picture></a><a href="#stack"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/header-stack.svg"><img src="dashboard/light/header-stack.svg" alt="Stack" width="12%" align="top"></picture></a><a href="https://github.com/glzzd?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/header-repos.svg"><img src="dashboard/light/header-repos.svg" alt="Repositories" width="15%" align="top"></picture></a><a href="https://github.com/glzzd?tab=followers"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/header-people.svg"><img src="dashboard/light/header-people.svg" alt="Followers" width="14%" align="top"></picture></a><a href="https://linkedin.com/in/guluzvde"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/header-talk.svg"><img src="dashboard/light/header-talk.svg" alt="Start a project" width="22%" align="top"></picture></a></p>
 
-<p align="center">
-  <a href="https://github.com/glzzd">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2800&pause=900&color=00C9FF&center=true&vCenter=true&width=620&lines=%3E+console.log(%22Hello%2C+world!+%F0%9F%87%A6%F0%9F%87%BF%22);%3E+Building+products%2C+not+just+pages.;%3E+Node.js+%7C+React+%7C+Go+%7C+C%23;%3E+Shipping+e-commerce%2C+ERP+%26+realtime+apps." alt="typing"/>
-  </a>
-</p>
+<p><a href="https://github.com/glzzd?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/main.svg"><img src="dashboard/light/main.svg" alt="Dashboard with contributions, languages, latest public work and current focus" width="73%" align="right"></picture></a><a href="https://github.com/glzzd"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-top.svg"><img src="dashboard/light/side-top.svg" alt="" width="24%" align="top"></picture></a><br><a href="https://github.com/glzzd"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-home.svg"><img src="dashboard/light/side-home.svg" alt="Dashboard" width="24%" align="top"></picture></a><br><a href="https://github.com/glzzd?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-repositories.svg"><img src="dashboard/light/side-repositories.svg" alt="Repositories" width="24%" align="top"></picture></a><br><a href="https://github.com/glzzd?tab=stars"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-stars.svg"><img src="dashboard/light/side-stars.svg" alt="Stars" width="24%" align="top"></picture></a><br><a href="https://linkedin.com/in/guluzvde"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-linkedin.svg"><img src="dashboard/light/side-linkedin.svg" alt="LinkedIn" width="24%" align="top"></picture></a><br><a href="https://instagram.com/guluzadeilkin"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-instagram.svg"><img src="dashboard/light/side-instagram.svg" alt="Instagram" width="24%" align="top"></picture></a><br><a href="https://x.com/guluzvde"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-x.svg"><img src="dashboard/light/side-x.svg" alt="X" width="24%" align="top"></picture></a><br><a href="https://buymeacoffee.com/ilkinjs"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-coffee.svg"><img src="dashboard/light/side-coffee.svg" alt="Buy me a coffee" width="24%" align="top"></picture></a><br><a href="https://github.com/glzzd"><picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/side-foot.svg"><img src="dashboard/light/side-foot.svg" alt="Ilkin Guluzade, building now" width="24%" align="top"></picture></a></p>
 
-<p align="center">
-  <a href="https://linkedin.com/in/guluzvde"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://instagram.com/guluzadeilkin"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
-  <a href="https://x.com/guluzvde"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"/></a>
-  <a href="mailto:glzzdilkin@gmail.com"><img src="https://img.shields.io/badge/Email-1e1e2e?style=for-the-badge&logo=gmail&logoColor=00C9FF" alt="Email"/></a>
-  <a href="https://buymeacoffee.com/ilkinjs"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"/></a>
-</p>
+## Stack
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=glzzd&label=profile%20views&color=302b63&style=flat-square" alt="views"/>
-  <img src="https://img.shields.io/github/followers/glzzd?label=followers&style=flat-square&color=00c9ff" alt="followers"/>
-  <img src="https://img.shields.io/badge/status-shipping-22c55e?style=flat-square" alt="status"/>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="dashboard/dark/stack.svg"><img src="dashboard/light/stack.svg" alt="Frontend: React, JavaScript, HTML, SCSS, Bootstrap. Backend: Node.js, Go, C#, PHP. Data: MySQL, Redis. Tools: Git, Linux, Postman, VS Code." width="100%"></picture>
 
-<br/>
-
-<!-- ═══════════════════════════  ABOUT  ═══════════════════════════ -->
-## `$ whoami`
-
-<table>
-<tr>
-<td width="58%" valign="top">
+## About
 
 ```js
 const ilkin = {
-  role:       "Full Stack Web Developer",
+  role:       "Software Development Team Lead",
+  security:   "Cybersecurity Professional, CTIA®",
   location:   "Baku, Azerbaijan 🇦🇿",
   workingAt:  "ButaSoft",
-  stack: {
-    frontend: ["React", "JavaScript", "HTML", "SCSS", "Bootstrap"],
-    backend:  ["Node.js", "Go", "C#", "PHP"],
-    data:     ["MySQL", "Redis"],
-    tools:    ["Git", "Linux", "Postman"],
-  },
   building:   ["e-commerce", "ERP modules", "realtime apps"],
   motto:      "Make it work → make it right → make it fast.",
 };
 ```
 
-</td>
-<td width="42%" valign="top">
-
-**🔭 Right now**
-- Building scalable e-commerce platforms
-- Crafting internal ERP & HR tools
-- Experimenting with realtime + Redis
-
-**⚡ Fun fact**
-- My first `console.log` was a typo 🙃
-
-</td>
-</tr>
-</table>
-
-<!-- ═══════════════════════════  STACK  ═══════════════════════════ -->
-## `$ ls ~/stack`
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=js,react,nodejs,go,cs,php&theme=dark" alt="languages"/>
-  <br/><br/>
-  <img src="https://skillicons.dev/icons?i=html,css,sass,bootstrap,mysql,redis&theme=dark" alt="web & data"/>
-  <br/><br/>
-  <img src="https://skillicons.dev/icons?i=git,github,linux,postman,vscode&theme=dark" alt="tools"/>
-</p>
-
-<!-- ═══════════════════════════  STATS  ═══════════════════════════ -->
-## `$ git log --stats`
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=glzzd&theme=tokyonight&hide_border=true&background=0d1117&ring=00C9FF&fire=00C9FF&currStreakLabel=00C9FF" alt="streak"/>
-</p>
-
-<p align="center">
-  <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=glzzd&theme=tokyonight" alt="contribution timeline"/>
-</p>
-
-<details>
-  <summary align="center"><b>📊 More numbers</b></summary>
-  <br/>
-  <p align="center">
-    <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=glzzd&theme=tokyonight" alt="repos per language"/>
-    <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=glzzd&theme=tokyonight" alt="most commit language"/>
-  </p>
-</details>
-
-<!-- ═══════════════════════════  FOOTER  ═══════════════════════════ -->
-<br/>
-
-<p align="center">
-  <i>“First, solve the problem. Then, write the code.”</i>
-</p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0:00c9ff,50:302b63,100:0f0c29&section=footer" width="100%" alt="footer"/>
-</p>
+> “First, solve the problem. Then, write the code.”
