@@ -52,7 +52,7 @@ const THEMES = {
   dark: { page: '#0f1a33', card: '#152343', line: '#25365f', tint: '#1f3363', tint2: '#152343', ink: '#edf2ff', soft: '#a3b2d6', blue: '#7ba2ff', pale: '#3d5ba3', navy: '#1b3063', deep: '#dbe6ff', nav: '#c9d5f0', heart: '#ff6b7c', pill: '#7ba2ff', pillInk: '#0c1938' },
 };
 // The README column is 846px wide, so slice heights are chosen to land on whole pixels and leave no seams.
-const px = (n) => Math.round((n / 0.846) * 1000) / 1000;
+const px = (n) => Math.round(((n + 0.017) / 0.846) * 1000) / 1000;
 const FONT = "font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif";
 const svg = (w, h, label, body, css = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}"><style>text{${FONT}}.b{font-weight:600}${css}@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}</style>${body}</svg>\n`;
