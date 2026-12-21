@@ -37,7 +37,7 @@ const weeks = [];
 for (let i = lastYear.days.length; i > 0 && weeks.length < 52; i -= 7) weeks.unshift(sum(lastYear.days.slice(Math.max(0, i - 7), i)));
 const months = [...lastYear.days.reduce((m, d) => m.set(d.date.slice(0, 7), (m.get(d.date.slice(0, 7)) ?? 0) + d.count), new Map())].slice(-6);
 const last30 = lastYear.days.slice(-30);
-const langs = [...repos.filter((r) => r.language && !r.fork).reduce((m, r) => m.set(r.language, (m.get(r.language) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+const langs = [...repos.filter((r) => r.language && !r.fork && r.name !== USER).reduce((m, r) => m.set(r.language, (m.get(r.language) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
 const langTotal = langs.reduce((s, [, n]) => s + n, 0);
 const latest = repos.filter((r) => r.name !== USER && !r.fork).slice(0, 2);
 const stars = repos.reduce((s, r) => s + r.stargazers_count, 0);
@@ -51,8 +51,8 @@ const THEMES = {
   light: { page: '#ffffff', card: '#ffffff', line: '#e6ebf5', tint: '#dbe4f8', tint2: '#f7f9fe', ink: '#14203f', soft: '#5a6785', blue: '#3f6fd8', pale: '#b5c8f2', navy: '#14264f', deep: '#14264f', nav: '#c9d5f0', heart: '#e2384d', pill: '#14264f', pillInk: '#ffffff' },
   dark: { page: '#0f1a33', card: '#152343', line: '#25365f', tint: '#1f3363', tint2: '#152343', ink: '#edf2ff', soft: '#a3b2d6', blue: '#7ba2ff', pale: '#3d5ba3', navy: '#1b3063', deep: '#dbe6ff', nav: '#c9d5f0', heart: '#ff6b7c', pill: '#7ba2ff', pillInk: '#0c1938' },
 };
-// The README column is 846px wide, so slice heights are chosen to land on whole pixels and leave no seams.
-const px = (n) => Math.round(((n + 0.017) / 0.846) * 1000) / 1000;
+// The sidebar is shown 200px wide from 240 units, so these heights land on whole pixels and leave no seams.
+const px = (n) => n * 1.2;
 const FONT = "font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif";
 const svg = (w, h, label, body, css = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}"><style>text{${FONT}}.b{font-weight:600}${css}@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}</style>${body}</svg>\n`;
@@ -81,7 +81,7 @@ const ICON = {
 const icon = (name, x, y, color, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="${ICON[name]}" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 function header(t) {
-  const H = px(60);
+  const H = 70.92;
   const plate = (w, side) => {
     const x = side === 'left' ? 1 : -40;
     const end = side === 'right' ? w - 1 : w + 40;
@@ -122,14 +122,17 @@ function sidebar(t) {
   return out;
 }
 
-function mainPanel(t) {
-  const W = 730;
-  const H = 640;
+// The phone version puts the wide left column on top and the two narrow ones below it.
+function mainPanel(t, phone) {
+  const W = phone ? 412 : 730;
+  const H = phone ? 1391 : 640;
   const p = [];
   const css = [];
   const card = (x, y, w, h, fill = 'url(#g)') => p.push(`<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="14" fill="${fill}" stroke="${t.line}"/>`);
   p.push(`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="${t.tint2}"/><stop offset="1" stop-color="${t.tint}"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${t.blue}" stop-opacity=".35"/><stop offset="1" stop-color="${t.blue}" stop-opacity="0"/></linearGradient></defs>`);
   p.push(`<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="26" fill="${t.page}" stroke="${t.line}"/>`);
+
+  if (phone) p.push('<g transform="translate(-3.97) scale(1.2208)">');
 
   // Greeting
   p.push(text(20, 54, 33, t.ink, 'Hello, I’m Ilkin!', 'class="b" letter-spacing="-.8"'), text(21, 80, 15, t.blue, 'Software development team lead at ButaSoft'));
@@ -181,6 +184,8 @@ function mainPanel(t) {
   css.push('.h{transform-origin:43px 508px;animation:h 1.2s ease-in-out infinite}@keyframes h{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1.05)}}.e{stroke-dasharray:22 200;animation:e 4s linear infinite}@keyframes e{from{stroke-dashoffset:22}to{stroke-dashoffset:-100}}');
   [[32, `${user.public_repos} public repos`, 'book'], [176, `${stars} stars`, 'star']].forEach(([x, label, ic]) => p.push(`<rect x="${x}" y="582" width="136" height="30" rx="9" fill="${t.card}"/>`, icon(ic, x + 9, 588, t.blue, 0.75), text(x + 34, 602, 13.5, t.ink, label)));
 
+  if (phone) p.push('</g><g transform="translate(-318 751)">');
+
   // Contributions by year
   card(336, 18, 188, 158);
   p.push(text(350, 44, 15, t.ink, 'Contributions', 'class="b"'), `<text x="350" y="77" font-size="29" class="b" fill="${t.ink}">${fmt(lastYear.total)}<tspan font-size="13" font-weight="400" fill="${t.soft}" dx="5">in a year</tspan></text>`);
@@ -230,10 +235,12 @@ function mainPanel(t) {
   months.forEach(([k], i) => p.push(text(r1(mp[i][0]), 588, 12, i === months.length - 1 ? t.ink : t.soft, monthName(k), 'text-anchor="middle"')));
   p.push(text(548, 610, 12, t.soft, `Updated ${day(today)}`));
 
+  if (phone) p.push('</g>');
+
   return svg(W, H, `Dashboard: ${fmt(lastYear.total)} contributions in the last year, ${user.public_repos} public repositories, main language ${langs[0][0]}`, p.join(''), css.join(''));
 }
 
-function stack(t) {
+function stack(t, phone) {
   const groups = [
     ['Frontend', ['React', 'JavaScript', 'HTML', 'SCSS', 'Bootstrap']],
     ['Backend', ['Node.js', 'Go', 'C#', 'PHP']],
@@ -242,17 +249,18 @@ function stack(t) {
   ];
   const w = 238;
   const body = groups.map(([name, items], g) => {
-    const x = g * 254;
+    const x = phone ? (g % 2) * 254 : g * 254;
+    const y = phone && g > 1 ? 236 : 0;
     const ink = g ? t.ink : '#ffffff';
-    return `<rect x="${x + 0.5}" y=".5" width="${w - 1}" height="219" rx="18" fill="${g ? t.page : t.navy}" stroke="${g ? t.line : t.navy}"/>` + text(x + 20, 36, 18, ink, name, 'class="b"') +
-      items.map((s, i) => `<circle class="p" style="animation-delay:${r1((g + i) * 0.3)}s" cx="${x + 25}" cy="${62 + i * 31}" r="4" fill="${g ? t.blue : '#ffffff'}"/>` + text(x + 40, 67 + i * 31, 16, ink, s)).join('');
+    return `<g transform="translate(0 ${y})"><rect x="${x + 0.5}" y=".5" width="${w - 1}" height="219" rx="18" fill="${g ? t.page : t.navy}" stroke="${g ? t.line : t.navy}"/>` + text(x + 20, 36, 18, ink, name, 'class="b"') +
+      items.map((s, i) => `<circle class="p" style="animation-delay:${r1((g + i) * 0.3)}s" cx="${x + 25}" cy="${62 + i * 31}" r="4" fill="${g ? t.blue : '#ffffff'}"/>` + text(x + 40, 67 + i * 31, 16, ink, s)).join('') + '</g>';
   }).join('');
-  return svg(1000, 220, `Stack: ${groups.flatMap(([, i]) => i).join(', ')}`, body, '.p{animation:p 3s ease-in-out infinite}@keyframes p{50%{opacity:.25}}');
+  return svg(phone ? 492 : 1000, phone ? 456 : 220, `Stack: ${groups.flatMap(([, i]) => i).join(', ')}`, body, '.p{animation:p 3s ease-in-out infinite}@keyframes p{50%{opacity:.25}}');
 }
 
 for (const [name, t] of Object.entries(THEMES)) {
   mkdirSync(new URL(`${name}/`, OUT), { recursive: true });
-  const files = { main: mainPanel(t), stack: stack(t) };
+  const files = { main: mainPanel(t), stack: stack(t), 'main-phone': mainPanel(t, true), 'stack-phone': stack(t, true) };
   for (const [k, v] of Object.entries(header(t))) files[`header-${k}`] = v;
   for (const [k, v] of Object.entries(sidebar(t))) files[`side-${k}`] = v;
   for (const [k, v] of Object.entries(files)) writeFileSync(new URL(`${name}/${k}.svg`, OUT), v);
